@@ -344,7 +344,7 @@ agent:
 - Small chunks (128 tokens): 704
 - Total chunks: 1,730
 
-### Query Performance (v2.0)
+### Query Performance 
 
 **Semantic-Optimized Retrieval**:
 - Average retrieval time: ~0.02s
