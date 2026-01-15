@@ -1,0 +1,149 @@
+# RAG System Configuration
+# This file controls chunking, preprocessing, and retrieval parameters
+
+chunking:
+  # Token counts for different granularities
+  large_tokens: 2048
+  medium_tokens: 512
+  small_tokens: 128
+  
+  # Overlap percentages (0.0 to 1.0)
+  large_overlap_pct: 0.15   # 15% overlap for large chunks
+  medium_overlap_pct: 0.20  # 20% overlap for medium chunks
+  small_overlap_pct: 0.25   # 25% overlap for small chunks
+  
+  # Chunking strategy
+  use_semantic_chunking: true
+  use_context_aware_overlap: true
+  preserve_sentence_boundaries: true
+  
+  # Quality thresholds
+  min_chunk_tokens: 20
+  max_chunk_tokens: 4096
+
+preprocessing:
+  # Filtering strictness: 'lenient', 'normal', 'strict'
+  filter_mode: normal
+  
+  # Content length requirements
+  min_content_length: 100  # Minimum characters
+  min_tokens: 20           # Minimum words
+  min_sentences: 2         # Minimum sentences
+  
+  # Deduplication
+  enable_similarity_dedup: true
+  max_duplicate_similarity: 0.85  # 0.0-1.0, lower = stricter
+  
+  # Language detection
+  target_language: en
+  min_language_confidence: 0.6  # 0.0-1.0, higher = stricter
+  
+  # Quality thresholds by mode
+  quality_thresholds:
+    lenient:
+      min_alpha_ratio: 0.3      # % of alphabetic chars
+      max_symbol_ratio: 0.5     # % of symbols allowed
+      max_uppercase_ratio: 0.9  # % of uppercase allowed
+      min_quality_score: 0.3
+    normal:
+      min_alpha_ratio: 0.4
+      max_symbol_ratio: 0.3
+      max_uppercase_ratio: 0.7
+      min_quality_score: 0.5
+    strict:
+      min_alpha_ratio: 0.6
+      max_symbol_ratio: 0.2
+      max_uppercase_ratio: 0.5
+      min_quality_score: 0.7
+  
+  # GPU settings
+  use_gpu: true
+  batch_size: 32
+
+embeddings:
+  # Embedding models
+  primary_model: "sentence-transformers/all-mpnet-base-v2"
+  domain_model: "allenai/scibert_scivocab_uncased"
+  reranker_model: "BAAI/bge-reranker-base"
+  
+  # Model settings
+  device: auto  # auto, cuda, cpu
+  normalize_embeddings: true
+  batch_size: 32
+
+retrieval:
+  # Hybrid search parameters
+  alpha: 0.7              # Weight for primary vs domain (0.0-1.0)
+  rerank: true            # Enable reranking
+  rerank_weight: 0.98     # Weight for reranker score (0.0-1.0) - ALMOST PURE SEMANTIC!
+  rerank_batch_size: 32   # Batch size for reranking
+  
+  # Search parameters
+  default_k: 5            # Default number of results
+  max_k: 50               # Maximum results allowed
+  
+  # Analytics
+  enable_analytics: true  # Track retrieval performance
+  log_queries: true       # Log query details
+
+# Persona System Configuration
+persona:
+  # Enable/disable persona system
+  enabled: true
+  
+  # Default user ID for single-user systems
+  default_user_id: "default_user"
+  
+  # Confidence threshold for auto-storage
+  # Facts with confidence >= this value are stored automatically
+  # Facts below this value require user confirmation
+  auto_store_threshold: 0.9
+  
+  # Retrieval settings
+  retrieval_k: 10  # Number of persona chunks to retrieve
+  
+  # Storage settings
+  store_dir: "data/persona_stores"
+  embedding_model: "sentence-transformers/all-mpnet-base-v2"
+  device: auto  # auto, cuda, cpu
+  
+  # Audit logging
+  audit_log_dir: "data/persona_logs"
+  enable_audit: true
+  
+  # Extraction settings
+  extraction:
+    # Use LLM for extraction (true) or rule-based fallback (false)
+    use_llm: true
+    
+    # Maximum conversation history to consider for extraction
+    max_history_turns: 3
+    
+    # Categories to extract
+    categories:
+      - preference   # User likes/dislikes
+      - bio          # Role, background, experience
+      - skill        # Programming languages, tools, expertise
+      - do_not_say   # Topics to avoid
+      - tone         # Communication style preferences
+  
+  # Safety settings
+  safety:
+    # Reject facts containing sensitive information
+    reject_sensitive: true
+    
+    # Reject potentially harmful content
+    reject_harmful: true
+    
+    # Minimum fact length (characters)
+    min_fact_length: 3
+
+# Output paths
+paths:
+  raw_data: "data/raw-data"
+  processed: "data/processed"
+  chunks: "data/processed/chunks"
+  vector_stores: "data/vector_stores"
+  logs: "data/processed/logs"
+  stats: "data/processed/stats"
+  analytics: "data/analytics"

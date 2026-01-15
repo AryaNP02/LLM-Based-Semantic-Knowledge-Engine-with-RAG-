@@ -1,0 +1,383 @@
+{
+  "topic": "Neural Networks",
+  "total_objectives": 10,
+  "teaching_approach": "progressive, hands-on, concept-first",
+  "objectives": [
+    {
+      "id": "1",
+      "title": "Introduction to Neural Network Fundamentals",
+      "teaching_goal": "Establish foundational understanding of what neural networks are, their biological inspiration, and basic architecture",
+      "content_to_cover": "Definition of neural networks, biological neurons vs artificial neurons, perceptron model, basic network architecture",
+      "level": "beginner",
+      "keywords": [
+        "neural network definition",
+        "perceptron",
+        "artificial neuron",
+        "network architecture",
+        "biological inspiration"
+      ],
+      "sub_objectives": [
+        {
+          "id": "1.1",
+          "title": "Biological inspiration and motivation",
+          "what_to_teach": "How biological neurons work and why we model them computationally",
+          "how_to_teach": "Start with visual comparison of biological neuron (dendrites, axon, synapses) to artificial neuron. Use diagrams to show signal flow.",
+          "keywords": [
+            "biological neuron",
+            "artificial neuron",
+            "brain inspiration"
+          ]
+        },
+        {
+          "id": "1.2",
+          "title": "The perceptron model",
+          "what_to_teach": "Mathematical model of a single neuron: inputs, weights, bias, activation function",
+          "how_to_teach": "Introduce mathematical notation step-by-step. Show simple numerical example (2-3 inputs) before generalizing to n inputs.",
+          "keywords": [
+            "perceptron",
+            "weights",
+            "bias",
+            "activation function",
+            "mathematical model"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Structure of Neural Networks",
+      "teaching_goal": "Understand the layered architecture of neural networks and key components",
+      "content_to_cover": "Neural network layers (input, hidden, output), activation functions, feedforward vs. recurrent networks",
+      "level": "beginner",
+      "keywords": [
+        "neural network layers",
+        "activation functions",
+        "feedforward networks",
+        "layer types"
+      ],
+      "sub_objectives": [
+        {
+          "id": "2.1",
+          "title": "Layered architecture explanation",
+          "what_to_teach": "How input, hidden, and output layers function in a network",
+          "how_to_teach": "Use visual diagrams to show signal propagation through layers. Compare with biological neural pathways.",
+          "keywords": [
+            "input layer",
+            "hidden layer",
+            "output layer",
+            "signal propagation"
+          ]
+        },
+        {
+          "id": "2.2",
+          "title": "Activation functions and non-linearity",
+          "what_to_teach": "Role of activation functions in introducing non-linearity",
+          "how_to_teach": "Demonstrate how different activation functions (sigmoid, ReLU) transform inputs. Use code to visualize outputs.",
+          "keywords": [
+            "activation functions",
+            "non-linearity",
+            "sigmoid",
+            "ReLU"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "title": "Mathematical Foundations of Neural Networks",
+      "teaching_goal": "Master the mathematical principles behind neural networks",
+      "content_to_cover": "Weighted sums, bias terms, activation functions, and error backpropagation",
+      "level": "intermediate",
+      "keywords": [
+        "mathematical model",
+        "weighted sum",
+        "bias term",
+        "error backpropagation"
+      ],
+      "sub_objectives": [
+        {
+          "id": "3.1",
+          "title": "Weighted sum and bias calculation",
+          "what_to_teach": "How weighted inputs are combined with bias to produce a neuron's output",
+          "how_to_teach": "Derive the equation step-by-step. Use numerical examples (e.g., 3 inputs with weights 0.5, 0.3, 0.2) to calculate output.",
+          "keywords": [
+            "weighted sum",
+            "bias",
+            "neuron output"
+          ]
+        },
+        {
+          "id": "3.2",
+          "title": "Activation function application",
+          "what_to_teach": "How activation functions transform weighted sums into outputs",
+          "how_to_teach": "Show how sigmoid and ReLU functions modify inputs. Use code to plot their outputs against inputs.",
+          "keywords": [
+            "activation function",
+            "sigmoid",
+            "ReLU",
+            "non-linearity"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "title": "Perceptron and Linear Classification",
+      "teaching_goal": "Understand the perceptron model and its limitations",
+      "content_to_cover": "Perceptron as a linear classifier, decision boundaries, and limitations in non-linear problems",
+      "level": "intermediate",
+      "keywords": [
+        "perceptron",
+        "linear classifier",
+        "decision boundary",
+        "non-linear problems"
+      ],
+      "sub_objectives": [
+        {
+          "id": "4.1",
+          "title": "Perceptron as a linear classifier",
+          "what_to_teach": "How the perceptron makes binary classifications",
+          "how_to_teach": "Use a 2D plot to show the decision boundary. Demonstrate how a single input point is classified.",
+          "keywords": [
+            "perceptron",
+            "binary classification",
+            "decision boundary"
+          ]
+        },
+        {
+          "id": "4.2",
+          "title": "Limitations of perceptron",
+          "what_to_teach": "Why perceptron can't solve non-linearly separable problems",
+          "how_to_teach": "Show a XOR problem and explain why perceptron fails. Compare with multi-layer networks.",
+          "keywords": [
+            "non-linear separability",
+            "XOR problem",
+            "perceptron limitations"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "title": "Training Neural Networks",
+      "teaching_goal": "Learn the process of training neural networks using backpropagation",
+      "content_to_cover": "Forward pass, loss function, backpropagation, and gradient descent",
+      "level": "intermediate",
+      "keywords": [
+        "backpropagation",
+        "loss function",
+        "gradient descent",
+        "error minimization"
+      ],
+      "sub_objectives": [
+        {
+          "id": "5.1",
+          "title": "Forward pass explanation",
+          "what_to_teach": "How inputs propagate through the network to produce an output",
+          "how_to_teach": "Walk through a simple 2-layer network. Use code to simulate the forward pass.",
+          "keywords": [
+            "forward pass",
+            "input propagation",
+            "output generation"
+          ]
+        },
+        {
+          "id": "5.2",
+          "title": "Backpropagation and error correction",
+          "what_to_teach": "How errors are propagated backward to adjust weights",
+          "how_to_teach": "Use the chain rule to explain how gradients are calculated. Demonstrate with a simple network.",
+          "keywords": [
+            "backpropagation",
+            "gradient calculation",
+            "error correction"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "title": "Types of Neural Networks",
+      "teaching_goal": "Differentiate between common neural network architectures",
+      "content_to_cover": "Feedforward networks, convolutional networks (CNNs), and recurrent networks (RNNs)",
+      "level": "intermediate",
+      "keywords": [
+        "feedforward networks",
+        "convolutional networks",
+        "recurrent networks",
+        "applications"
+      ],
+      "sub_objectives": [
+        {
+          "id": "6.1",
+          "title": "Feedforward networks",
+          "what_to_teach": "How feedforward networks process data in a single direction",
+          "how_to_teach": "Compare with biological neural pathways. Use a simple 3-layer network example.",
+          "keywords": [
+            "feedforward",
+            "single-direction processing",
+            "no feedback"
+          ]
+        },
+        {
+          "id": "6.2",
+          "title": "Convolutional networks",
+          "what_to_teach": "How CNNs process grid-like data (images, videos)",
+          "how_to_teach": "Show how convolutional layers extract features. Use an image classification example.",
+          "keywords": [
+            "convolutional layers",
+            "feature extraction",
+            "image processing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "title": "Deep Learning and Network Depth",
+      "teaching_goal": "Understand the role of depth in deep learning",
+      "content_to_cover": "How increasing network depth improves performance, challenges of depth",
+      "level": "advanced",
+      "keywords": [
+        "deep learning",
+        "network depth",
+        "feature hierarchy",
+        "vanishing gradients"
+      ],
+      "sub_objectives": [
+        {
+          "id": "7.1",
+          "title": "Depth and feature hierarchy",
+          "what_to_teach": "How deeper networks capture more abstract features",
+          "how_to_teach": "Use a 5-layer network example. Show how each layer extracts higher-level features.",
+          "keywords": [
+            "feature hierarchy",
+            "depth",
+            "abstraction"
+          ]
+        },
+        {
+          "id": "7.2",
+          "title": "Challenges of depth",
+          "what_to_teach": "Problems like vanishing gradients in deep networks",
+          "how_to_teach": "Explain how gradient vanishing affects training. Compare with shallow networks.",
+          "keywords": [
+            "vanishing gradients",
+            "depth challenges",
+            "training stability"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "title": "Applications of Neural Networks",
+      "teaching_goal": "Explore real-world applications of neural networks",
+      "content_to_cover": "Image recognition, natural language processing, and predictive modeling",
+      "level": "advanced",
+      "keywords": [
+        "image recognition",
+        "natural language processing",
+        "predictive modeling",
+        "case studies"
+      ],
+      "sub_objectives": [
+        {
+          "id": "8.1",
+          "title": "Image recognition with CNNs",
+          "what_to_teach": "How CNNs are used in computer vision",
+          "how_to_teach": "Use the CIFAR-10 dataset to demonstrate image classification with a CNN.",
+          "keywords": [
+            "CNNs",
+            "image classification",
+            "computer vision"
+          ]
+        },
+        {
+          "id": "8.2",
+          "title": "Natural language processing",
+          "what_to_teach": "How RNNs and transformers process text",
+          "how_to_teach": "Compare RNNs with transformers in text generation. Use a simple NLP task.",
+          "keywords": [
+            "RNNs",
+            "transformers",
+            "text processing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "title": "Challenges and Future Directions",
+      "teaching_goal": "Discuss limitations and future research in neural networks",
+      "content_to_cover": "Overfitting, generalization, and ethical considerations",
+      "level": "advanced",
+      "keywords": [
+        "overfitting",
+        "generalization",
+        "ethical considerations",
+        "research directions"
+      ],
+      "sub_objectives": [
+        {
+          "id": "9.1",
+          "title": "Overfitting and regularization",
+          "what_to_teach": "How to prevent overfitting in deep networks",
+          "how_to_teach": "Explain dropout, weight decay, and data augmentation. Use a simple overfitting example.",
+          "keywords": [
+            "overfitting",
+            "regularization",
+            "dropout"
+          ]
+        },
+        {
+          "id": "9.2",
+          "title": "Ethical implications",
+          "what_to_teach": "Bias in neural networks and fairness",
+          "how_to_teach": "Discuss how training data biases affect outputs. Use a case study on biased models.",
+          "keywords": [
+            "bias",
+            "fairness",
+            "ethical AI"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "title": "Hands-on Project: Building a Neural Network",
+      "teaching_goal": "Apply knowledge to build and train a neural network",
+      "content_to_cover": "End-to-end project using Python and TensorFlow/Keras",
+      "level": "advanced",
+      "keywords": [
+        "TensorFlow",
+        "Keras",
+        "end-to-end project",
+        "model training"
+      ],
+      "sub_objectives": [
+        {
+          "id": "10.1",
+          "title": "Project setup and data loading",
+          "what_to_teach": "How to load and preprocess data for a neural network",
+          "how_to_teach": "Use the MNIST dataset. Demonstrate data splitting and normalization.",
+          "keywords": [
+            "data loading",
+            "preprocessing",
+            "MNIST"
+          ]
+        },
+        {
+          "id": "10.2",
+          "title": "Model training and evaluation",
+          "what_to_teach": "How to train and evaluate a neural network",
+          "how_to_teach": "Train a simple CNN on MNIST. Use metrics like accuracy and loss curves.",
+          "keywords": [
+            "model training",
+            "evaluation metrics",
+            "loss curves"
+          ]
+        }
+      ]
+    }
+  ]
+}

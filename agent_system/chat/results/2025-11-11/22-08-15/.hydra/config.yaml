@@ -1,0 +1,150 @@
+project_name: sme
+prompt: 'You are a helpful assistant that answers questions based on provided context.
+
+
+  Instructions:
+
+  - Answer only based on the given context
+
+  - If the context doesn''t contain enough information, say so clearly
+
+  - Provide specific references when possible
+
+  - Be concise and accurate
+
+
+  Context:
+
+  {context}
+
+
+  Question: {input}
+
+
+  Answer:
+
+  '
+rag:
+  docs_path: ../../data/raw-data
+  embedding_model_name: sentence-transformers/all-mpnet-base-v2
+  vector_store_path: ../../data/vector_stores
+  use_gpu: true
+  return_top_k: 5
+data_preparation:
+  input_directory: data/docs
+  output_directory: data/processed
+  metadata_directory: data/metadata
+  logs_directory: data/logs
+  batch_size: 50
+  max_workers: 4
+  resume_from_checkpoint: true
+  preprocessing:
+    min_content_length: 100
+    max_duplicate_similarity: 0.85
+    min_language_confidence: 0.8
+    target_language: en
+    remove_non_informative: true
+    normalize_text: true
+  chunking:
+    chunk_sizes:
+    - 2048
+    - 512
+    - 128
+    overlap_percentages:
+    - 0.15
+    - 0.2
+    - 0.25
+    use_semantic_chunking: true
+    preserve_sentence_boundaries: true
+    tokenizer_model: gpt-3.5-turbo
+  embeddings:
+    primary_model: all-mpnet-base-v2
+    alternative_models:
+    - all-MiniLM-L6-v2
+    - bge-base-en-v1.5
+    - e5-base-v2
+    domain_specific_models:
+      science:
+      - allenai/specter
+      - allenai/scibert_scivocab_uncased
+      legal:
+      - nlpaueb/legal-bert-base-uncased
+      medical:
+      - dmis-lab/biobert-base-cased-v1.1
+    device: cpu
+    evaluate_models: false
+  quality:
+    min_chunk_tokens: 20
+    max_chunk_tokens: 4096
+    content_quality_threshold: 0.5
+    language_detection: true
+    duplicate_detection: true
+  error_handling:
+    max_retries: 3
+    continue_on_error: true
+    log_level: INFO
+    save_failed_documents: true
+domain:
+  name: computer_science
+  description: Computer Science and Engineering courses
+  preferred_embedding_models:
+  - all-mpnet-base-v2
+  - bge-base-en-v1.5
+  document_types:
+    textbooks: 0.6
+    supplementary: 0.3
+    web_scraped: 0.1
+  quality_standards:
+    min_document_length: 500
+    academic_content_ratio: 0.8
+    technical_term_density: 0.1
+retrieval:
+  similarity_search:
+    k: 20
+    score_threshold: 0.1
+    search_type: similarity
+  reranking:
+    enabled: true
+    model: BAAI/bge-reranker-base
+    top_k_rerank: 50
+    return_top_k: 10
+    use_fallback: true
+    fallback_method: tfidf
+    device: cpu
+    batch_size: 32
+    max_rerank_time: 30.0
+  multi_granularity:
+    enabled: false
+    granularities:
+    - large
+    - medium
+    - small
+    weights:
+    - 0.5
+    - 0.3
+    - 0.2
+    fusion_method: rank_fusion
+evaluation:
+  embedding_evaluation:
+    enabled: false
+    sample_size: 100
+    metrics:
+    - semantic_similarity
+    - clustering_quality
+    - retrieval_accuracy
+    save_results: true
+  retrieval_evaluation:
+    enabled: false
+    test_queries: []
+    ground_truth: []
+    metrics:
+    - precision
+    - recall
+    - ndcg
+    - mrr
+  quality_assessment:
+    enabled: true
+    check_duplicates: true
+    check_language: true
+    check_content_quality: true
+    generate_reports: true

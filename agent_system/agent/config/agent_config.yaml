@@ -1,0 +1,115 @@
+# Agent Configuration
+# Settings for intelligent agent orchestrator
+
+agent:
+  # Default course ID (can be overridden per request)
+  default_course_id: null
+  
+  # Default user ID
+  default_user_id: "anonymous"
+  
+  # Enable/disable components
+  enable_guardrails: true
+  enable_memory: true
+  enable_crawler: true
+  
+  # Validation strictness (true = reject suspicious inputs, false = log warnings only)
+  strict_mode: true
+
+# Input Validation (Guardrails)
+input_validation:
+  max_length: 10000
+  min_length: 1
+  enable_sql_check: true
+  enable_command_check: true
+  educational_context: "general"  # Options: "k12", "engineering", "general"
+
+# Output Moderation (Guardrails)
+output_moderation:
+  redact_pii: true
+  min_response_length: 10
+  max_response_length: 50000
+
+# Conversation Memory
+memory:
+  db_path: "data/agent/conversations.db"
+  backup_dir: "data/agent/backups"
+  max_context_messages: 20
+  max_context_tokens: 4000
+  session_timeout_hours: 24
+
+# Intent Classification
+intent_classification:
+  use_llm_fallback: false
+  confidence_threshold: 0.3
+  
+  # LLM-based classification (requires vLLM client)
+  llm_classification:
+    enabled: true  # Set to true to use LLM-based classification
+    temperature: 0.2  # Lower = more deterministic
+    max_tokens: 300
+    use_persona: true  # Consider user persona when classifying
+    
+  # Persona integration
+  persona:
+    enabled: true  # Set to true to enable persona-aware classification
+    retrieval_k: 10  # Number of persona facts to retrieve
+
+# Task Planning
+task_planning:
+  # Task duration estimates (seconds)
+  durations:
+    rag_query: 5
+    generate_lo: 30
+    generate_module: 120
+    generate_quiz: 60
+    update_knowledge: 300
+    create_document: 10
+    send_email: 5
+
+# Tool Routing
+tool_routing:
+  # Retry settings
+  max_retries: 3
+  retry_delay_seconds: 2
+  
+  # Timeout settings (seconds)
+  timeouts:
+    rag_query: 30
+    generate_lo: 120
+    generate_module: 300
+    generate_quiz: 180
+    update_knowledge: 600
+
+# Crawler Integration
+crawler:
+  pipeline_script_path: "../../../run_pipeline.sh"
+  vector_store_path: "data/vector_stores"
+  max_update_age_hours: 24
+  
+  # Auto-update settings
+  auto_update_on_stale: true
+  
+  # Daemon settings
+  daemon_interval_minutes: 60  # Default interval for daemon mode
+
+# API Server Settings
+api:
+  host: "0.0.0.0"
+  port: 8001
+  reload: true
+  cors_origins:
+    - "http://localhost:3000"
+    - "http://localhost:3001"
+  
+  # Rate limiting
+  rate_limit_enabled: true
+  rate_limit_requests_per_minute: 60
+
+# Logging
+logging:
+  level: "INFO"  # Options: DEBUG, INFO, WARNING, ERROR
+  format: "<green>{time:YYYY-MM-DD HH:mm:ss}</green> | <level>{level: <8}</level> | <cyan>{name}</cyan>:<cyan>{function}</cyan>:<cyan>{line}</cyan> - <level>{message}</level>"
+  file: "logs/agent.log"
+  rotation: "500 MB"
+  retention: "10 days"

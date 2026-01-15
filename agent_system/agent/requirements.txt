@@ -1,0 +1,19 @@
+# Agent System Requirements
+
+# Core dependencies
+loguru>=0.7.0          # Logging
+pyyaml>=6.0.0          # Configuration
+pydantic>=2.0.0        # Data validation
+
+# API server
+fastapi>=0.104.0       # REST API framework
+uvicorn>=0.24.0        # ASGI server
+
+# Database (for conversation memory)
+# Note: sqlite3 is built-in to Python
+
+# Optional: For LLM-based classification
+# requests>=2.31.0     # For API calls (if not using vllm_client)
+
+# Optional: For persona integration
+# Uses existing sme/persona system (no additional deps)
