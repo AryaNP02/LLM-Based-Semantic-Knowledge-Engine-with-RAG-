@@ -1,7 +1,7 @@
 # LLM-Based Semantic Knowledge Engine with RAG
 
 
-## 🎯 Overview
+##  Overview
 
 This project implements an advanced **Retrieval-Augmented Generation (RAG)** based AI Subject Matter Expert system with intelligent agent capabilities. The system excels at comprehensive data processing, semantic search, multi-task orchestration, and adaptive content generation across AI domains.
 
@@ -10,16 +10,16 @@ This project implements an advanced **Retrieval-Augmented Generation (RAG)** bas
 
 ---
 
-## ✨ Key Features
+##  Key Features
 
-### 🧠 Intelligent RAG System 
+###  RAG System 
 
 - **Semantic-First Retrieval**: 98% semantic understanding via advanced reranker
 - **Multi-Granularity Chunking**: Hierarchical chunks (2048/512/128 tokens) for optimal context
 - **Hybrid Search**: Dense vector search + BM25 keyword matching
 - **Large Candidate Pool**: 20x over-retrieval ensures best semantic matches
 
-### 🤖 Agentic Capabilities
+### Agentic Capabilities
 
 - **Multi-Task Orchestration**: Chain complex workflows (objectives → modules → quizzes)
 - **Smart Dependency Management**: Automatic task ordering and prerequisite resolution
@@ -27,21 +27,21 @@ This project implements an advanced **Retrieval-Augmented Generation (RAG)** bas
 - **Per-User Personas**: Adaptive responses based on user knowledge level and preferences
 - **Tool Routing**: Intelligent selection and execution of specialized tools
 
-### 📊 Content Generation
+### Content Generation
 
 - **Learning Modules**: Comprehensive, structured educational content
 - **Quiz Generation**: Adaptive assessments with multiple difficulty levels
 - **PDF/DOCX Export**: Professionally formatted documents with LaTeX math rendering
 - **Email Delivery**: Automated result delivery with attachments
 
-### 🔧 Advanced Processing
+###  Processing
 
 - **Multi-Format Support**: PDF, DOCX, PPTX, TXT, MD
 - **Quality Filtering**: Language detection, deduplication, TF-IDF similarity
 - **Incremental Indexing**: Add new content without rebuilding entire database
 - **Real-Time News Pipeline**: Automated AI news crawling and integration
 
-### 🛡️ Guardrails & Safety
+###  Guardrails & Safety
 
 - **Input Sanitization**: LLM-based prompt injection detection
 - **Output Moderation**: Content safety filtering
@@ -50,7 +50,7 @@ This project implements an advanced **Retrieval-Augmented Generation (RAG)** bas
 
 ---
 
-## 🏗️ System Architecture
+## System Architecture
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
@@ -127,7 +127,7 @@ This project implements an advanced **Retrieval-Augmented Generation (RAG)** bas
 
 ---
 
-## 🔧 Requirements
+##  Requirements
 
 ### System Requirements
 
@@ -173,7 +173,7 @@ export FROM_EMAIL="verified-sender@yourdomain.com"
 
 ---
 
-## 🚀 Quick Start
+## Run
 
 ### Option 1: Complete System (Agent + RAG)
 
@@ -223,7 +223,7 @@ tail -f data/logs/pipeline.log
 
 ---
 
-## 📖 Usage
+##  Usage
 
 ### Interactive Chat Interface
 
@@ -248,10 +248,10 @@ Agent: [Sends email with PDF attachments]
 ```
 
 Features:
-- ✅ Async task queue (queue multiple requests)
-- ✅ Real-time status updates
-- ✅ Per-user personas (personalized responses)
-- ✅ Context awareness (understands "the same", "it", etc.)
+-  Async task queue (queue multiple requests)
+-  Real-time status updates
+-  Per-user personas (personalized responses)
+-  Context awareness (understands "the same", "it", etc.)
 
 
 
@@ -294,7 +294,7 @@ User: "I want to learn about NLP. Create learning objectives,
 ---
 
 
-## ⚙️ Configuration
+##  Configuration
 
 ### Global Config (`config.yaml`)
 
@@ -334,7 +334,7 @@ agent:
 ---
 
 
-## 📊 Performance
+##  Performance
 
 ### Processing Metrics
 
